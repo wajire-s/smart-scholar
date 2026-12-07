@@ -1,4 +1,0 @@
-project_id = "jkurnenasqzatevzjgon"
-
-[functions.create-parent-account]
-verify_jwt = true

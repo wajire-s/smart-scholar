@@ -1,0 +1,43 @@
+/* SMART SCHOLAR — Teacher's Portal additions (works together with main-content.css) */
+
+.portal-chip {
+  background: #e9f7ef; color: #078a29; font-size: 12px; font-weight: 700;
+  letter-spacing: .5px; padding: 5px 11px; border-radius: 20px; white-space: nowrap;
+}
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.school-logo .material-symbols-outlined { font-size: 54px; }
+
+/* Welcome banner */
+.welcome-banner {
+  background: linear-gradient(120deg, #042469 0%, #0a3f9e 100%); color: #fff;
+  padding: 22px 26px; display: flex; align-items: center; justify-content: space-between;
+  gap: 18px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.welcome-banner h1 { font-size: 23px; margin-bottom: 6px; }
+.welcome-banner p { font-size: 14px; color: #cfdcf5; }
+.welcome-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.welcome-meta span {
+  background: rgba(255, 255, 255, .14); padding: 6px 12px; font-size: 13px; border-radius: 20px;
+}
+
+/* Marks progress rows */
+.prog-row { display: grid; grid-template-columns: minmax(140px, 220px) 1fr 54px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid #f0f3f7; font-size: 14px; }
+.prog-row:last-child { border-bottom: 0; }
+.prog-row small { display: block; color: #94a3b8; font-size: 12px; }
+.prog-row .progress { margin: 0; }
+.prog-row b { text-align: right; color: #183153; }
+.progress-fill.low { background: #e45b66; }
+.progress-fill.mid { background: #e08a00; }
+
+.lesson-time { font-weight: 700; color: #183153; min-width: 108px; }
+.link-btn { background: none; border: 0; color: #2563c9; cursor: pointer; text-decoration: underline; font: inherit; padding: 0; }
+
+.read-only-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.mark-sheet .level-cell { font-size: 12px; color: #64748b; }
+
+@media (max-width: 700px) {
+  .prog-row { grid-template-columns: 1fr 54px; }
+  .prog-row .progress { grid-column: 1 / -1; order: 3; }
+  .read-only-grid { grid-template-columns: 1fr; }
+  .portal-chip { display: none; }
+}

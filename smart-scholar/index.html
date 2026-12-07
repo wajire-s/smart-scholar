@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Scholar</title>
+
+    <!-- Font Awesome icons (the old link pointed to cloudflare.com, which is not a stylesheet) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Styles moved inside <head>, where they belong -->
+    <style>
+        * {
+            font-family: 'Roboto', sans-serif;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        .form-login {
+            background-color: #fff;
+            padding: 34px 28px 24px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 410px;
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-heading img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: -15px;
+        }
+
+        .form-heading p {
+            font-size: 15px;
+            color: #929090;
+            line-height: 1.5;
+            letter-spacing: 0.5px; /* was "0.5" with no unit, which browsers ignore */
+        }
+
+        .form-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* Icon sits inside the input on the left */
+        .form-input {
+            position: relative;
+        }
+
+        .form-input .input-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a19f9f;
+            font-size: 15px;
+            pointer-events: none;
+            transition: color 0.2s;
+        }
+
+        .form-inputs input {
+            width: 100%;
+            padding: 10px 40px 10px 38px; /* room for the icons on both sides */
+            border: 1px solid #ccc;
+            font-size: 15px;
+            background-color: #f3f2f2;
+        }
+
+        .form-inputs input:focus {
+            outline: none;
+            border-color: #078618;
+            box-shadow: 0 0 5px rgba(7, 134, 24, 0.5);
+        }
+
+        .form-input:focus-within .input-icon {
+            color: #078618;
+        }
+
+        /* Show / hide password button */
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #a19f9f;
+            font-size: 15px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .toggle-password:hover {
+            color: #078618;
+        }
+
+        .form-checks {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .form-checks a {
+            text-decoration: none;
+            color: #078618;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .form-checks a:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            color: #ffffff;
+            font-size: 16px;
+            padding: 10px 0;
+            cursor: pointer;
+            background-color: #078618;
+            margin-bottom: 10px;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .login-btn button:hover {
+            background-color: #065a13;
+        }
+
+        .login-btn button:focus-visible {
+            outline: 2px solid #065a13;
+            outline-offset: 2px;
+        }
+
+        .header-divider {
+            height: 1px;
+            background-color: #ccc;
+            margin: 15px 0;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 14px;
+            color: #a19f9f;
+        }
+
+        .footer a {
+            text-decoration: none;
+            color: #078618;
+        }
+
+        .footer a:hover { /* was "footer a:hover" — now matches the class used above */
+            text-decoration: underline;
+        }
+
+        @media (max-width: 400px) {
+            .form-checks {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        .login-error { background:#fdeaea; color:#9b1c1c; border-left:4px solid #d93636; padding:9px 12px; font-size:14px; margin-bottom:14px; }
+        .login-error.ok { background:#e6f8ec; color:#065a13; border-left-color:#078618; }
+        .modal-back { position:fixed; inset:0; background:rgba(10,22,45,.55); display:grid; place-items:center; padding:20px; z-index:50; }
+        .modal-back[hidden] { display:none; }
+        .modal { background:#fff; width:100%; max-width:410px; padding:26px; box-shadow:0 20px 50px rgba(0,0,0,.3); }
+        .modal h2 { font-size:19px; color:#183153; margin-bottom:6px; }
+        .modal p { font-size:14px; color:#64748b; line-height:1.5; margin-bottom:14px; }
+        .modal input { width:100%; padding:10px 12px; border:1px solid #ccc; background:#f3f2f2; font-size:15px; margin-bottom:12px; }
+        .modal input:focus { outline:none; border-color:#078618; box-shadow:0 0 5px rgba(7,134,24,.5); }
+        .modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:4px; }
+        .modal-actions button { padding:10px 18px; border:0; cursor:pointer; font-size:15px; }
+        .modal-actions .ok { background:#078618; color:#fff; } .modal-actions .ok:hover { background:#065a13; }
+        .modal-actions .cancel { background:#eef1f5; color:#334155; }
+        .modal .msg { font-size:13px; margin-bottom:10px; } .modal .msg.err { color:#b42318; } .modal .msg.good { color:#078618; }
+    </style>
+</head>
+
+<body>
+    <!-- Real <form> instead of a <button> wrapped in an <a> (invalid HTML, and it skipped the "required" checks) -->
+    <form class="form-login" id="loginForm" novalidate>
+        <div class="form-heading">
+            <img src="logo.png" alt="Smart Scholar logo" width="250" height="90">
+            <p>Welcome Back! | Sign in to continue</p>
+        </div>
+
+        <div class="form-inputs">
+            <div class="form-input">
+                <i class="fa-solid fa-envelope input-icon" aria-hidden="true"></i>
+                <input type="text" id="username" name="username" placeholder="Staff email or Parent Learner ID"
+                       aria-label="Staff email or Parent Learner ID" autocomplete="username" required>
+            </div>
+            <div class="form-input">
+                <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                <input type="password" id="password" name="password" placeholder="Password"
+                       aria-label="Password" autocomplete="current-password" required>
+                <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <p class="login-error" id="loginError" role="alert" hidden></p>
+        <div class="login-btn">
+            <button type="submit">
+                <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                Login
+            </button>
+        </div>
+
+        <div class="header-divider"></div>
+        <footer class="footer">
+            &copy; <span id="year">2026</span> <a href="mainwebsite.html">Smart Scholar</a> | All Rights Reserved
+        </footer>
+    </form>
+
+
+    <!-- Supabase JavaScript library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <script>
+      const passwordInput = document.getElementById('password');
+      const toggleBtn = document.getElementById('togglePassword');
+      const errorBox = document.getElementById('loginError');
+      const loginForm = document.getElementById('loginForm');
+
+      toggleBtn.addEventListener('click', () => {
+        const show = passwordInput.type === 'password';
+        passwordInput.type = show ? 'text' : 'password';
+        toggleBtn.innerHTML = show
+          ? '<i class="fa-solid fa-eye-slash" aria-hidden="true"></i>'
+          : '<i class="fa-solid fa-eye" aria-hidden="true"></i>';
+        toggleBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
+
+      function showError(message, success = false) {
+        errorBox.textContent = message || '';
+        errorBox.hidden = !message;
+        errorBox.classList.toggle('ok', success);
+      }
+
+      function destinationForRole(role) {
+        if (role === 'teacher') return 'teacher.html';
+        if (role === 'parent') return 'parents.html';
+
+        const adminRoles = [
+          'administrator',
+          'head_teacher',
+          'deputy_head_teacher',
+          'director_of_studies',
+          'bursar',
+          'secretary',
+          'librarian',
+          'matron_patron',
+          'non_teaching_staff'
+        ];
+
+        if (adminRoles.includes(role)) return 'main.html';
+        return null;
+      }
+
+      loginForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        showError('');
+
+        if (!loginForm.reportValidity()) return;
+
+        const button = loginForm.querySelector('button[type="submit"]');
+        const originalButton = button.innerHTML;
+        button.disabled = true;
+        button.textContent = 'Signing in…';
+
+        const identifier = document.getElementById('username').value.trim();
+        const password = passwordInput.value;
+
+        try {
+          if (!window.supabaseClient) {
+            throw new Error('Supabase has not initialized. Check supabase-config.js.');
+          }
+
+          // Parents use the linked learner's admission ID as both username and initial password.
+          // Staff and administrators continue using their registered email addresses.
+          const authEmail = identifier.includes('@') ? identifier : `${Array.from(new TextEncoder().encode(identifier.trim()), b => b.toString(16).padStart(2, '0')).join('')}@parents.smartscholar.test`;
+          const { data: authData, error: authError } =
+            await window.supabaseClient.auth.signInWithPassword({
+              email: authEmail,
+              password
+            });
+
+          if (authError) throw authError;
+          if (!authData.user) throw new Error('Login could not be completed.');
+
+          const { data: profile, error: profileError } =
+            await window.supabaseClient
+              .from('profiles')
+              .select('id, full_name, role, active')
+              .eq('id', authData.user.id)
+              .single();
+
+          if (profileError) {
+            await window.supabaseClient.auth.signOut();
+            throw new Error('Your account profile could not be loaded. Contact the school administrator.');
+          }
+
+          if (!profile.active || profile.role === 'pending') {
+            await window.supabaseClient.auth.signOut();
+            throw new Error('Your account is not yet approved for portal access. Contact the school administrator.');
+          }
+
+          const destination = destinationForRole(profile.role);
+          if (!destination) {
+            await window.supabaseClient.auth.signOut();
+            throw new Error('Your account does not have a portal assigned. Contact the school administrator.');
+          }
+
+          window.location.replace(destination);
+        } catch (error) {
+          console.error('SMART SCHOLAR login error:', error);
+          showError(error.message || 'Unable to sign in. Please check your details and try again.');
+        } finally {
+          button.disabled = false;
+          button.innerHTML = originalButton;
+        }
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      if (new URLSearchParams(location.search).get('reason') === 'idle') {
+        showError('You were signed out after a period of inactivity. Please sign in again.');
+      }
+    </script>
+</body>
+</html>
